@@ -24,7 +24,7 @@ The frontend uses same-origin API URLs in production, so do not set `VITE_API_BA
 1. Import the GitHub repository in Vercel and keep the project Root Directory at the repository root.
 2. Enable the Vercel Services framework/feature if Vercel prompts for it.
 3. Add these project environment variables in Vercel (never commit production secrets):
-   - `DATABASE_URL=<your-neon-or-supabase-url>` (required for persistent scenarios; local SQLite is for development only)
+   - `DATABASE_URL=<your-neon-or-supabase-url>` (required for persistent scenarios; without it Vercel uses temporary in-memory storage)
    - `ROLL_NO=2500321540062`
    - `PROBLEM_NUMBER=2`
    - `NODE_ENV=production`

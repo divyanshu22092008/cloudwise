@@ -299,12 +299,19 @@ class SqliteAdapter {
 
 async function createDatabase() {
   const databaseUrl = process.env.DATABASE_URL && process.env.DATABASE_URL.trim();
-  const useMemory = process.env.USE_MEMORY_DB === 'true';
+  const isVercelRuntime = process.env.VERCEL === '1';
+  const useMemory = process.env.USE_MEMORY_DB === 'true' || (isVercelRuntime && !databaseUrl);
 
   if (databaseUrl && !useMemory) {
     const pg = new PostgresAdapter(databaseUrl);
     await pg.init();
     return pg;
+  }
+
+  if (isVercelRuntime && !databaseUrl) {
+    console.warn(
+      '[CloudWise] DATABASE_URL is not configured on Vercel. Using ephemeral in-memory storage; saved scenarios will not persist between function instances.'
+    );
   }
 
   const defaultSqlitePath = path.resolve(__dirname, '../../../database/cloudwise.local.sqlite');

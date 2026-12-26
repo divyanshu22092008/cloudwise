@@ -11,6 +11,7 @@ const {
 const { recommend } = require('../backend/src/engine/recommender');
 const { validateWorkloadInput } = require('../backend/src/engine/validator');
 const { deterministicParse } = require('../backend/src/engine/nlParser');
+const { createDatabase } = require('../backend/src/db');
 
 test('System parameters match Problem 2 Page 1 specification exactly', () => {
   assert.equal(SYSTEM_PARAMETERS.targetUtilisation, 0.7);
@@ -193,4 +194,31 @@ test('deterministicParse extracts users, storage, transfer, peak req/s, and on-c
   assert.equal(parsed.workload.dataOutGb, 400);
   assert.equal(parsed.workload.dataOnCampus, true);
   assert.equal(Math.max(...parsed.workload.trafficCurve), 320);
+});
+
+test('Vercel uses in-memory storage when DATABASE_URL is missing', async () => {
+  const originalEnv = {
+    DATABASE_URL: process.env.DATABASE_URL,
+    USE_MEMORY_DB: process.env.USE_MEMORY_DB,
+    VERCEL: process.env.VERCEL,
+  };
+
+  try {
+    delete process.env.DATABASE_URL;
+    delete process.env.USE_MEMORY_DB;
+    process.env.VERCEL = '1';
+
+    const db = await createDatabase();
+    try {
+      assert.equal(db.mode, 'sqlite-memory');
+      assert.ok((await db.list()).length > 0);
+    } finally {
+      await db.close();
+    }
+  } finally {
+    for (const [key, value] of Object.entries(originalEnv)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
 });

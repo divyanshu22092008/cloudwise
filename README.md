@@ -75,7 +75,7 @@ npm run dev
 - Frontend runs at `http://localhost:5173`
 - Backend runs at `http://localhost:5000`
 - Health check runs at `http://localhost:5000/health`
-- Database automatically falls back to local zero-config SQLite (`database/cloudwise.local.sqlite`) when `DATABASE_URL` is left blank, and switches to PostgreSQL automatically when `DATABASE_URL` is set.
+- Database uses local zero-config SQLite (`database/cloudwise.local.sqlite`) when `DATABASE_URL` is blank in local development. On Vercel, it uses ephemeral in-memory SQLite without `DATABASE_URL`; configure PostgreSQL to persist saved scenarios.
 
 ### Run Automated Tests
 
