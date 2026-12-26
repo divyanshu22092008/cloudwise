@@ -34,8 +34,8 @@ Architecture diagram: [`docs/architecture-diagram.svg`](docs/architecture-diagra
 
 | Layer | Where It Runs | Service Model | Why |
 | --- | --- | --- | --- |
-| Frontend (React + Vite + Tailwind + Recharts + jsPDF) | Vercel Hobby Free | PaaS / Static Hosting | Global CDN, automatic HTTPS, zero server management |
-| Backend REST API (Node.js + Express) | Render Free Web Service | PaaS | Stateless API, auto-deploys from GitHub, env-var secrets |
+| Frontend (React + Vite + Tailwind + Recharts + jsPDF) | Vercel frontend service | PaaS / Static Hosting | Global CDN, automatic HTTPS, zero server management |
+| Backend REST API (Node.js + Express) | Vercel backend service | PaaS / Functions | Same-deployment API routed through `/api/*` |
 | Database (PostgreSQL / local SQLite fallback) | Neon Postgres Free or Supabase Free | DBaaS (PaaS) | Persistent cloud storage surviving restarts and redeploys |
 | Optional AI Parser (Plain-English form auto-fill) | Hugging Face Inference API (free) with local fallback | SaaS | Card-free natural language parsing without mandatory keys |
 | Object Storage | Not needed | N/A | All charts and PDF reports are generated dynamically |
@@ -43,8 +43,7 @@ Architecture diagram: [`docs/architecture-diagram.svg`](docs/architecture-diagra
 ## 4. Proof of Zero Cost
 
 - **GitHub (Public Repo):** Free plan — no card required.
-- **Vercel Hobby (Frontend):** Free plan — no card required; pauses if limits are reached, never billed.
-- **Render Free (Backend API):** Free plan (750 instance hours/month) — no card required.
+- **Vercel (Frontend and Backend Services):** Deploys both services in one project; confirm current plan limits and billing terms in your Vercel account.
 - **Neon Postgres Free / Supabase Free (Database):** Free plan — no card required.
 - **Hugging Face Free Inference API (Optional AI Bonus):** Free tier with zero-cost deterministic local fallback.
 
@@ -104,7 +103,7 @@ Variable names only (no real secrets in repository):
 - `DATABASE_URL`
 - `HF_API_TOKEN`
 - `HF_MODEL_ID`
-- `VITE_API_BASE_URL`
+- `VITE_API_BASE_URL` (optional local development override; production uses same-origin routes)
 
 ### REST API Endpoints
 

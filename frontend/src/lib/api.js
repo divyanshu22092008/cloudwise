@@ -1,4 +1,4 @@
-const RAW_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const RAW_BASE = import.meta.env.DEV ? import.meta.env.VITE_API_BASE_URL || '' : '';
 const API_BASE = RAW_BASE.replace(/\/+$/, '');
 
 async function request(path, options = {}) {

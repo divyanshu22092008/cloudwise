@@ -7,7 +7,7 @@ See the visual diagram at [`docs/architecture-diagram.svg`](./architecture-diagr
 | Layer | Technology | Target Cloud Free Tier | Service Model | Why |
 | --- | --- | --- | --- | --- |
 | Frontend (UI) | React 18, Vite, Tailwind CSS, Recharts, jsPDF | Vercel Hobby / Netlify Free | PaaS / Static Hosting | Instant global CDN, HTTPS, zero server management, scales to zero |
-| Backend (API) | Node.js, Express 4 | Render Free / Vercel Functions | PaaS | Stateless REST API, automatic deploys from GitHub, env-var secret handling |
+| Backend (API) | Node.js, Express 4 | Vercel backend service / separate backend host | PaaS | REST API routed at `/api/*`, env-var secret handling |
 | Database | PostgreSQL (`pg`) / Local SQLite fallback (`sql.js`) | Neon Postgres Free / Supabase Free | DBaaS (PaaS/SaaS) | Managed Postgres persistence with zero card, prevents data loss on restart |
 | Optional AI Helper | Hugging Face Inference API + Local NLP Fallback | Hugging Face Free Tier | SaaS | Card-free plain-English workload parsing; works offline via local extractor |
 | Config & Engine | Single JS config (`backend/src/config/cloudParams.js`) | Bundled with Backend | Application Module | All parameters and ABES Cloud rate card values live in one place |

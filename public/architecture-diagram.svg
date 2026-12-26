@@ -37,7 +37,7 @@
   <rect x="510" y="96" width="215" height="36" rx="12" fill="#6D28D9"/>
   <text x="617" y="119" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFDF0">BACKEND API (PaaS)</text>
   <text x="617" y="152" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#241B35">Node.js + Express</text>
-  <text x="617" y="170" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#6D28D9">Hosted on Render Free</text>
+  <text x="617" y="170" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#6D28D9">Hosted on Vercel Services</text>
   <rect x="528" y="186" width="179" height="24" rx="6" fill="#FEE2E2"/>
   <text x="617" y="202" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#DC2626">GET /health (Mandatory)</text>
   <rect x="528" y="216" width="179" height="24" rx="6" fill="#F3E8FF"/>
