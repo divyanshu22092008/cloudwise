@@ -123,10 +123,10 @@ Full request/response documentation is in [`docs/API.md`](docs/API.md). Deployme
 
 ## 7. Important Links
 
-- **Live Deployed Frontend:** [Add Vercel / Netlify URL after deploying]
-- **Backend `/health` Endpoint:** [Add Render / Serverless `/health` URL after deploying]
-- **Public GitHub Repository:** [Add GitHub Repo URL]
-- **Demo Video (2 to 3 minutes):** [Add Unlisted YouTube / Drive Link]
+- **Live Deployment:** [CloudWise — Cloud Service-Model and Cost Advisor](https://cloudwise-umber-three.vercel.app/)
+- **Health Check:** [https://cloudwise-umber-three.vercel.app/health](https://cloudwise-umber-three.vercel.app/health)
+- **GitHub Repository:** [divyanshu22092008/cloudwise](https://github.com/divyanshu22092008/cloudwise)
+- **Demo Video:** [Watch the CloudWise demo](https://drive.google.com/file/d/1LS6OMI5tf7YflUO_yFQCfw-er-URe7yW/view?usp=sharing)
 
 ## 8. Declaration
 
