@@ -192,7 +192,12 @@ class SqliteAdapter {
 
   async init() {
     const initSqlJs = require('sql.js');
-    const SQL = await initSqlJs();
+
+const wasmPath = require.resolve('sql.js/dist/sql-wasm.wasm');
+
+const SQL = await initSqlJs({
+  locateFile: () => wasmPath
+});
 
     if (!this.useMemory && fs.existsSync(this.dbFilePath)) {
       const buffer = fs.readFileSync(this.dbFilePath);
