@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" fill="none" role="img" aria-label="CloudWise System Architecture Diagram">
+  <defs>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#6D28D9"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Main Yellowish-White Background -->
+  <rect width="980" height="500" rx="16" fill="#FFFDF0" stroke="#DDD6FE" stroke-width="2"/>
+
+  <!-- Header Bar -->
+  <rect x="0" y="0" width="980" height="62" rx="16" fill="#6D28D9"/>
+  <rect x="0" y="48" width="980" height="14" fill="#6D28D9"/>
+  <rect x="0" y="62" width="980" height="4" fill="#DC2626"/>
+  <text x="32" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#FFFDF0">CloudWise — Technical Architecture</text>
+  <text x="948" y="38" text-anchor="end" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#F3E8FF">ABES Cloud Hackathon 2026 | Problem 2</text>
+
+  <!-- Tier 1: User Browser -->
+  <rect x="40" y="130" width="175" height="180" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+  <rect x="40" y="130" width="175" height="36" rx="12" fill="#F3E8FF"/>
+  <text x="127" y="153" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#6D28D9">USER BROWSER</text>
+  <text x="127" y="192" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#241B35">Desktop and Mobile</text>
+  <text x="127" y="216" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5B4E70">Workload Form</text>
+  <text x="127" y="236" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5B4E70">Interactive Recharts</text>
+  <text x="127" y="256" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#5B4E70">PDF Report Export</text>
+  <text x="127" y="286" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">HTTPS Client</text>
+
+  <!-- Tier 2: Frontend -->
+  <rect x="265" y="110" width="195" height="220" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+  <rect x="265" y="110" width="195" height="36" rx="12" fill="#6D28D9"/>
+  <text x="362" y="133" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFDF0">FRONTEND (PaaS)</text>
+  <text x="362" y="168" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#241B35">React + Vite + Tailwind</text>
+  <text x="362" y="188" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#6D28D9">Hosted on Vercel Hobby Free</text>
+  <rect x="283" y="206" width="159" height="24" rx="6" fill="#F3E8FF"/>
+  <text x="362" y="222" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#241B35">/  Advisor Dashboard</text>
+  <rect x="283" y="236" width="159" height="24" rx="6" fill="#F3E8FF"/>
+  <text x="362" y="252" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#241B35">/scenarios &amp; /scenario/:id</text>
+  <rect x="283" y="266" width="159" height="24" rx="6" fill="#F3E8FF"/>
+  <text x="362" y="282" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#241B35">/compare &amp; /how-we-decide</text>
+  <text x="362" y="314" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#DC2626">Static CDN + SPA Routing</text>
+
+  <!-- Tier 3: Backend API -->
+  <rect x="510" y="96" width="215" height="250" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+  <rect x="510" y="96" width="215" height="36" rx="12" fill="#6D28D9"/>
+  <text x="617" y="119" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFDF0">BACKEND API (PaaS)</text>
+  <text x="617" y="152" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#241B35">Node.js + Express</text>
+  <text x="617" y="170" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#6D28D9">Hosted on Render Free</text>
+  <rect x="528" y="186" width="179" height="24" rx="6" fill="#FEE2E2"/>
+  <text x="617" y="202" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#DC2626">GET /health (Mandatory)</text>
+  <rect x="528" y="216" width="179" height="24" rx="6" fill="#F3E8FF"/>
+  <text x="617" y="232" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#241B35">POST /api/estimate</text>
+  <rect x="528" y="246" width="179" height="24" rx="6" fill="#F3E8FF"/>
+  <text x="617" y="262" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#241B35">/api/scenarios CRUD &amp; compare</text>
+  <rect x="528" y="276" width="179" height="24" rx="6" fill="#F3E8FF"/>
+  <text x="617" y="292" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#241B35">GET /api/config &amp; /api/ai-parse</text>
+  <text x="617" y="328" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#6D28D9">Stateless REST Server</text>
+
+  <!-- Tier 4A: Database -->
+  <rect x="775" y="106" width="170" height="145" rx="14" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <rect x="775" y="106" width="170" height="34" rx="12" fill="#DC2626"/>
+  <text x="860" y="128" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#FFFDF0">DATABASE (DBaaS)</text>
+  <text x="860" y="162" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#241B35">PostgreSQL</text>
+  <text x="860" y="180" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#6D28D9">Neon / Supabase Free</text>
+  <text x="860" y="205" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#5B4E70">Table: scenarios</text>
+  <text x="860" y="224" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#5B4E70">Local fallback: sql.js SQLite</text>
+
+  <!-- Tier 4B: Optional Free AI API -->
+  <rect x="775" y="274" width="170" height="112" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="775" y="274" width="170" height="30" rx="12" fill="#F3E8FF"/>
+  <text x="860" y="294" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6D28D9">OPTIONAL AI (SaaS)</text>
+  <text x="860" y="324" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#241B35">Hugging Face Free API</text>
+  <text x="860" y="344" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" fill="#5B4E70">Plain-English to JSON form</text>
+  <text x="860" y="362" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" fill="#DC2626">Fallback: Local NLP Parser</text>
+
+  <!-- Single Config Engine Strip -->
+  <rect x="510" y="382" width="215" height="72" rx="12" fill="#F3E8FF" stroke="#6D28D9" stroke-width="1.8"/>
+  <text x="617" y="407" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#6D28D9">SINGLE CONFIG FILE</text>
+  <text x="617" y="426" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#241B35">src/config/cloudParams.js</text>
+  <text x="617" y="443" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="9.5" fill="#5B4E70">70% util | Min 1 | 1h delay | Rate Card</text>
+
+  <!-- Arrows -->
+  <line x1="215" y1="220" x2="262" y2="220" stroke="#6D28D9" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <line x1="460" y1="220" x2="507" y2="220" stroke="#6D28D9" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <line x1="725" y1="185" x2="772" y2="185" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <line x1="725" y1="312" x2="772" y2="312" stroke="#6D28D9" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowPurple)"/>
+  <line x1="617" y1="382" x2="617" y2="349" stroke="#6D28D9" stroke-width="2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Footer Note -->
+  <text x="40" y="430" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6D28D9">Zero-Cost Stack Guarantee:</text>
+  <text x="40" y="448" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5B4E70">Free tiers only. No credit card required. No secrets committed to Git.</text>
+</svg>

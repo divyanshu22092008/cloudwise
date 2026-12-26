@@ -1,0 +1,28 @@
+{
+  "name": "cloudwise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CloudWise — Cloud Service-Model, Deployment, Elasticity, and Cost Advisor (ABES Cloud Hackathon 2026, Problem 2)",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "node -e \"const {spawn}=require('child_process'); const opts={stdio:'inherit',shell:true}; const b=spawn('npm',['--prefix','backend','run','dev'],opts); const f=spawn('npm',['--prefix','frontend','run','dev'],opts); const stop=()=>{b.kill();f.kill();process.exit(0);}; process.on('SIGINT',stop); process.on('SIGTERM',stop);\"",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend run start",
+    "test": "node --test tests/engine.test.js tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "cloud-computing",
+    "cost-advisor",
+    "iaas",
+    "paas",
+    "saas",
+    "elasticity",
+    "abes-hackathon"
+  ],
+  "license": "MIT"
+}

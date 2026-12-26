@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cw-purple: #202020;
+  --cw-purple-dark: #111827;
+  --cw-purple-light: #FFF4C2;
+  --cw-red: #DC2626;
+  --cw-red-light: #FEE2E2;
+  --cw-bg: #FFFDF4;
+  --cw-surface: #FFFFFF;
+  --cw-text: #1F1F1F;
+  --cw-muted: #69675F;
+  --cw-border: #E6DFAF;
+}
+
+@layer base {
+  html {
+    background-color: var(--cw-bg);
+    color: var(--cw-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at top right, rgba(244, 211, 94, 0.16), transparent 24rem),
+      radial-gradient(circle at 15% 35%, rgba(255, 244, 194, 0.55), transparent 28rem),
+      var(--cw-bg);
+    color: var(--cw-text);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--cw-purple);
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .cw-card {
+    @apply rounded-2xl border border-[#E6DFAF] bg-white/95 shadow-card backdrop-blur-sm transition-shadow duration-200;
+  }
+
+  .cw-card-hover {
+    @apply hover:shadow-elevated hover:border-[#B9A34A]/60;
+  }
+
+  .cw-input {
+    @apply w-full rounded-xl border border-[#E6DFAF] bg-[#FFFDF4]/70 px-3.5 py-2.5 text-sm text-[#1F1F1F] placeholder:text-[#69675F]/60 transition-colors focus:border-[#202020] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#202020]/20;
+  }
+
+  .cw-label {
+    @apply block text-sm font-semibold text-[#1F1F1F] mb-1.5;
+  }
+
+  .cw-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#202020] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#111827] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#202020]/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .cw-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#111827] bg-[#202020] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:border-[#202020] hover:bg-[#111827] focus:outline-none focus:ring-2 focus:ring-[#202020]/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .cw-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#991B1B] bg-[#991B1B] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-[#7F1D1D] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .cw-badge-neutral {
+    @apply inline-flex items-center gap-1 rounded-full bg-[#FFF4C2] px-2.5 py-1 text-xs font-semibold text-[#202020];
+  }
+
+  .cw-badge-red {
+    @apply inline-flex items-center gap-1 rounded-full bg-[#FEE2E2] px-2.5 py-1 text-xs font-semibold text-[#DC2626];
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDF4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9C2A1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #202020;
+}
+
+/* Cursor glow, interactive label popup, and click feedback */
+.cw-cursor-glow,
+.cw-cursor-dot,
+.cw-cursor-popup {
+  pointer-events: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.cw-cursor-glow {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.12) 0, rgba(220, 38, 38, 0.04) 42%, transparent 72%);
+  box-shadow: 0 0 18px rgba(220, 38, 38, 0.12);
+  will-change: transform;
+}
+
+.cw-cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 9999px;
+  background: #202020;
+  box-shadow: 0 0 0 2px #FFFDF4, 0 2px 8px rgba(32, 32, 32, 0.28);
+  will-change: transform;
+}
+
+.cw-cursor-glow.is-visible,
+.cw-cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.cw-cursor-popup {
+  max-width: 220px;
+  padding: 7px 10px;
+  border: 1px solid rgba(230, 223, 175, 0.9);
+  border-radius: 9px;
+  background: #202020;
+  color: #FFFDF4;
+  box-shadow: 0 10px 24px rgba(32, 32, 32, 0.18);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.cw-cursor-popup.is-visible {
+  opacity: 1;
+}
+
+.cw-click-ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.42);
+  pointer-events: none;
+  animation: cw-ripple 650ms ease-out forwards;
+}
+
+button,
+a[role="button"] {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes cw-ripple {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(18);
+  }
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cw-cursor-glow,
+  .cw-cursor-dot,
+  .cw-cursor-popup {
+    display: none;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFDF4 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

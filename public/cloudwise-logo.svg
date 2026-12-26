@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="none" role="img" aria-label="CloudWise Logo">
+  <rect x="4" y="6" width="48" height="48" rx="12" fill="#6D28D9"/>
+  <path d="M16 37.5h22a7.2 7.2 0 0 0 1.1-14.3 10.4 10.4 0 0 0-19.8-2.1A6.8 6.8 0 0 0 16 37.5Z" fill="#FFFDF0"/>
+  <rect x="18" y="29" width="4" height="5" rx="1" fill="#6D28D9"/>
+  <rect x="25" y="25" width="4" height="9" rx="1" fill="#6D28D9"/>
+  <rect x="32" y="21" width="4" height="13" rx="1" fill="#DC2626"/>
+  <text x="64" y="33" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="25" font-weight="800" fill="#241B35" letter-spacing="-0.5">Cloud<tspan fill="#6D28D9">Wise</tspan></text>
+  <text x="65" y="47" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#DC2626" letter-spacing="1.2">SERVICE AND COST ADVISOR</text>
+</svg>
