@@ -222,3 +222,45 @@ test('Vercel uses in-memory storage when DATABASE_URL is missing', async () => {
     }
   }
 });
+
+test('Vercel Express entrypoint serves health and API routes after lazy initialization', async () => {
+  const originalEnv = {
+    DATABASE_URL: process.env.DATABASE_URL,
+    USE_MEMORY_DB: process.env.USE_MEMORY_DB,
+    VERCEL: process.env.VERCEL,
+  };
+  const entrypoint = require.resolve('../backend/src/server');
+  let server;
+
+  try {
+    delete process.env.DATABASE_URL;
+    delete process.env.USE_MEMORY_DB;
+    process.env.VERCEL = '1';
+    delete require.cache[entrypoint];
+
+    const app = require(entrypoint);
+    server = app.listen(0);
+    await new Promise((resolve, reject) => {
+      server.once('listening', resolve);
+      server.once('error', reject);
+    });
+
+    const address = server.address();
+    const baseUrl = `http://127.0.0.1:${address.port}`;
+    const health = await fetch(`${baseUrl}/health`);
+    const config = await fetch(`${baseUrl}/api/config`);
+
+    assert.equal(health.status, 200);
+    assert.equal(config.status, 200);
+    assert.equal((await config.json()).systemParameters.targetUtilisation, 0.7);
+  } finally {
+    if (server) {
+      await new Promise((resolve) => server.close(resolve));
+    }
+    delete require.cache[entrypoint];
+    for (const [key, value] of Object.entries(originalEnv)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+});
