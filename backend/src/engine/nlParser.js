@@ -20,6 +20,16 @@ function deterministicParse(text) {
   let baseTemplate = WORKLOAD_TEMPLATES[1]; // Food delivery default
   let detectedName = 'Custom AI Workload';
 
+// Detect custom workload names
+const nameMatch = text.match(
+  /(?:named|called|name is)\s+([a-zA-Z0-9\s-]{3,60}?)(?=\s+(?:for|with|serving)\b|[,.;]|$)/i
+);
+
+if (nameMatch) {
+  detectedName = nameMatch[1].trim();
+}
+
+
   if (/(college|erp|university|campus|student|attendance|exam|portal|lms)/i.test(lower)) {
     baseTemplate = WORKLOAD_TEMPLATES[0];
     detectedName = 'College ERP Workload';
@@ -37,7 +47,10 @@ function deterministicParse(text) {
     detectedName = 'Shared Research Platform';
   }
 
-  // Extract users
+  // Give priority to the custom workload name
+if (nameMatch) {
+  detectedName = nameMatch[1].trim();
+}
   let users = baseTemplate.users;
   const usersMatch = lower.match(/(\d[\d,]*)\s*(?:active\s*)?(?:users|students|customers|people|members|employees|seats)/i);
   if (usersMatch) {

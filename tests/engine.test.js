@@ -196,6 +196,14 @@ test('deterministicParse extracts users, storage, transfer, peak req/s, and on-c
   assert.equal(Math.max(...parsed.workload.trafficCurve), 320);
 });
 
+test('deterministicParse keeps an explicitly named workload name', () => {
+  const parsed = deterministicParse(
+    'College ERP named Campus Video Portal for 1500 students, peak traffic 320 req/s'
+  );
+
+  assert.equal(parsed.workload.name, 'Campus Video Portal');
+});
+
 test('Vercel uses in-memory storage when DATABASE_URL is missing', async () => {
   const originalEnv = {
     DATABASE_URL: process.env.DATABASE_URL,
